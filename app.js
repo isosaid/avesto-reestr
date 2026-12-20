@@ -346,7 +346,7 @@ async function localImport(files, fromShell) {
 
 function renderLogin(msg = '') {
   $('#app').innerHTML = `
-  <div class="login"><form class="login-card" id="login-form" autocomplete="on">
+  <div class="login"><div class="login-wrap"><form class="login-card" id="login-form" autocomplete="on">
     <div style="display:flex;justify-content:space-between;align-items:center"><div class="brand-mark">${IC.mark}</div>${langSwitch()}</div>
     <h1>${esc(t('appTitle'))}</h1><p>${esc(t('loginSub'))}</p>
     ${S.api.keyLogin ? '' : `<div class="field"><label for="em">${esc(t('email'))}</label><input class="input" id="em" type="email" autocomplete="username" required></div>`}
@@ -354,7 +354,7 @@ function renderLogin(msg = '') {
     <div class="form-error" id="lerr">${esc(msg)}</div>
     <button class="btn primary block" type="submit" id="lbtn">${esc(t('login'))}</button>
     <div class="login-foot">${S.api.keyLogin ? `<span>${esc(t('keyHint'))}</span>` : `<a href="#" id="forgot">${esc(t('forgot'))}</a>`}<span>Авесто Гуруҳ</span></div>
-  </form></div>`;
+  </form><div class="footer">Разработано <b>Отделом автоматизации</b> холдинга ООО «Авесто Групп»</div></div></div>`;
   const lang_s = $('.login-card .lang'); lang_s.style.cssText = 'border-color:var(--line-strong)';
   $$('.login-card .lang button').forEach(b => b.style.color = b.classList.contains('on') ? '#fff' : 'var(--text-2)');
   bindLang($('#app'), () => renderLogin());
@@ -424,7 +424,6 @@ function renderShell() {
       <div class="chips" id="chips"></div>
     </div>
     <section id="view"></section>
-    <div class="footer">Разработано <b>Отделом автоматизации</b> холдинга ООО «Авесто Групп»</div>
   </main>`;
   bindLang($('.topbar'), () => { renderShell(); if (S.openId) renderDrawer(); });
   $$('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; store.set('reg.tab', S.tab); $$('[data-tab]').forEach(x => x.classList.toggle('active', x === b)); update(); });
