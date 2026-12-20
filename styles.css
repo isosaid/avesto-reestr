@@ -322,3 +322,5 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
   .topbar, .toolbar, .chips, .kpis { display: none; }
   .table-wrap { max-height: none; overflow: visible; }
 }
+.footer { text-align: center; color: var(--text-2); font-size: 13px; margin-top: 28px; padding-bottom: 8px; }
+.footer b { color: var(--link); font-weight: 700; }
